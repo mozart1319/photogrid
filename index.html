@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Grid — Offline Photo Collage Maker</title>
+<meta name="description" content="Make a photo collage offline from 2-9 JPG, PNG or WebP photos with fixed layouts, spacing, border and background. Export one PNG or JPG. No templates, stickers, filters, text or uploads. USD 6.99 one-time.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Photo Grid — Offline Photo Collage Maker</h1>
+  <p class="price">USD 6.99 one-time purchase. No subscription, no account, no renewal.</p>
+  <p>Pick <strong>2 to 9 photos</strong> (JPG, PNG or WebP), choose a fixed layout, set spacing, border and background, swap photos or zoom a single cell, then download <strong>one combined PNG or JPG</strong>. Everything happens in this browser tab on this device; your photos are never uploaded.</p>
+  <ul class="exclusions">
+    <li>Fixed layouts only — no template, sticker, frame or font library, no freeform canvas or layers</li>
+    <li>No filters, effects, shape cutouts, text overlays or captions</li>
+    <li>No batch auto-collage and no editable project files — one collage image per download</li>
+    <li>JPG, PNG and WebP only — HEIC and HEIF photos are not supported</li>
+    <li>No account, uploads, cloud or sync — nothing is kept after you close the page</li>
+  </ul>
+</header>
+
+<main>
+  <section class="panel" id="photosPanel">
+    <h2>1. Add photos (2–9)</h2>
+    <label class="file-label">Photos to combine
+      <input id="photoFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+    </label>
+    <div id="photoList" class="photo-list"></div>
+    <p class="hint">Use the arrow buttons to swap a photo's position, the slider to zoom that one cell, and × to remove a photo. At most 9 photos; a 10th is refused.</p>
+  </section>
+
+  <section class="panel" id="layoutPanel">
+    <h2>2. Layout, spacing, border and background</h2>
+    <div class="controls">
+      <label>Layout
+        <select id="layoutSelect" disabled><option value="">Add photos first</option></select>
+      </label>
+      <label>Canvas shape
+        <select id="aspectSelect">
+          <option value="square" selected>Square</option>
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+      <label>Spacing between photos: <span id="spacingVal">8</span>
+        <input id="spacingRange" type="range" min="0" max="40" step="1" value="8">
+      </label>
+      <label>Outer border: <span id="borderVal">0</span>
+        <input id="borderRange" type="range" min="0" max="60" step="1" value="0">
+      </label>
+      <label>Background colour
+        <input id="bgColor" type="color" value="#ffffff">
+      </label>
+    </div>
+    <canvas id="previewCanvas" width="900" height="900" aria-label="Collage preview"></canvas>
+    <p class="hint">The preview is exactly what is exported, as one PNG or JPG file with a long edge of up to 2048 pixels.</p>
+  </section>
+
+  <section class="panel" id="exportPanel">
+    <h2>3. Download the collage</h2>
+    <div class="row buttons">
+      <button id="downloadPngBtn" type="button" disabled>Download PNG</button>
+      <button id="downloadJpgBtn" type="button" disabled>Download JPG</button>
+      <button id="clearBtn" type="button" disabled>Clear photos</button>
+    </div>
+    <p class="hint">Add at least 2 photos to enable download. JPG export uses high quality compression; PNG is lossless.</p>
+  </section>
+
+  <p id="status" role="status">Add 2 to 9 JPG, PNG or WebP photos to start.</p>
+
+  <section class="panel steps">
+    <h2>How it works</h2>
+    <ol>
+      <li>Pick 2–9 JPG, PNG or WebP photos. Large photos are downscaled in this tab before anything is drawn.</li>
+      <li>Choose a fixed layout, canvas shape, spacing, outer border and background. Swap order or zoom one cell at a time.</li>
+      <li>Download the single combined PNG or JPG. Close the page and everything is gone: no copy of your photos is kept anywhere.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Privacy details: <a href="./PRIVACY.md">PRIVACY.md</a>. Planned Microsoft Store price: USD 6.99 one-time.</p>
+</footer>
+<script src="./app.js"></script>
+</body>
+</html>
